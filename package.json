@@ -9,8 +9,10 @@
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs --fix --ignore-path .gitignore"
   },
   "dependencies": {
+    "@comark/vue": "^0.5.1",
     "@tailwindcss/typography": "^0.5.10",
     "autoprefixer": "^10.4.16",
+    "comark": "^0.5.1",
     "dayjs": "^1.11.10",
     "format-duration": "^3.0.2",
     "ky": "^1.0.1",
