@@ -5,12 +5,48 @@ Welcome to the API documentation and specification of the LRCLIB's API!
 This API has a generous rate limiting in place and is openly accessible to all users and applications.
 There is no need for an API key or any kind of registering!
 
-**Important:** If you are developing an application to interact with LRCLIB,
+## Implementation Requirements
+
+Please implement your client responsibly to avoid overloading the server. LRCLIB is a free service
+without API keys, so it relies on clients behaving considerately.
+
+### Header
+
+If you are developing an application to interact with LRCLIB,
 we require you to identify your client in requests. Set the `User-Agent` header with your
-application's name, version, and a link to its homepage or project page.
-For example: `LRCGET v0.2.0 (https://github.com/tranxuanthang/lrcget)`. If modifying
+application's name, version, and a link to its homepage or project page or an email address.
+
+For example:
+
+```
+LRCGET v0.2.0 (https://github.com/tranxuanthang/lrcget)
+```
+
+If modifying
 `User-Agent` is not possible (for example, browser JavaScript restricts this header),
 you can use `X-User-Agent` or `Lrclib-Client` as alternatives.
+
+### Rate Limiting
+
+When you exceed the rate limit, the server responds with `429 Too Many Requests` and
+a `Retry-After` header specifying how many seconds to wait. Your client **must** honor
+this header. Ignoring it and continuing to send requests may result in a temporary ban.
+
+```json
+{
+  "code": 429,
+  "name": "TooManyRequests",
+  "message": "Rate limit exceeded"
+}
+```
+
+### Request Throttling
+
+To avoid hitting rate limits, send requests sequentially by waiting for each one to finish
+before starting the next. Additionally, add a short delay between requests (200–500 ms),
+especially for batch operations like scanning a full music library.
+
+## Supported Endpoints
 
 ::api-block
 #title
